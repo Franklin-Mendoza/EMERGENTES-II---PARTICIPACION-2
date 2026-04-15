@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mt-4">Nuevo Registro</h2>
+
+<form action="{{ url_for('save') }}" method="post">
+  <div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input type="text" class="form-control" name="nombre"
+           placeholder="Nombre de la persona" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Teléfono</label>
+    <input type="text" class="form-control" name="telefono"
+           placeholder="Teléfono de la persona" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Fecha de Nacimiento</label>
+    <input type="date" class="form-control" name="fecha_nac"
+           placeholder="Fecha de nacimiento" required>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Grabar</button>
+  <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

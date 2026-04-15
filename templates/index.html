@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mt-4">Listado de Personas</h1>
+
+<a href="{{ url_for('create') }}" class="btn btn-success mb-3">Nuevo Registro</a>
+
+<table class="table">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Teléfono</th>
+      <th>Fecha de Nacimiento</th>
+      <th>Editar</th>
+      <th>Eliminar</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in personas %}
+    <tr>
+      <td>{{ item.id }}</td>
+      <td>{{ item.nombre }}</td>
+      <td>{{ item.telefono }}</td>
+      <td>{{ item.fecha_nac }}</td>
+      <td>
+        <a href="{{ url_for('persona_edit', id=item.id) }}" class="btn btn-warning btn-sm">Editar</a>
+      </td>
+      <td>
+        <a href="{{ url_for('persona_delete', id=item.id) }}"
+           class="btn btn-danger btn-sm"
+           onclick="return confirm('¿Está seguro de eliminar?')">Eliminar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
